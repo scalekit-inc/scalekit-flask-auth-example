@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalekit Demo - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            border: none;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .profile-header {
+            background: linear-gradient(to right, #ffffff, #f8f9fa);
+        }
+        dl dt {
+            font-weight: 600;
+            color: #6c757d;
+        }
+        dl dd {
+            color: #212529;
+        }
+        .badge {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('auth.home') }}">Scalekit Demo</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Welcome, {{ name|default("User") }}!</span>
+                <a class="nav-link" href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+                <a class="nav-link" href="{{ url_for('auth.sessions') }}">Sessions</a>
+                <form class="d-inline" action="{{ url_for('auth.logout') }}" method="post">
+                    <button class="btn btn-outline-light btn-sm ms-2" type="submit">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <!-- Profile Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm profile-header">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <!-- User Avatar -->
+                                <div class="profile-avatar text-white rounded-circle d-flex align-items-center justify-content-center">
+                                    {% if given_name %}
+                                        {{ given_name[0]|upper }}{% if family_name %}{{ family_name[0]|upper }}{% endif %}
+                                    {% elif name %}
+                                        {{ name[0]|upper }}
+                                    {% else %}
+                                        U
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col">
+                                <h2 class="mb-1">
+                                    {% if given_name or family_name %}
+                                        {{ given_name }} {{ family_name }}
+                                    {% else %}
+                                        {{ name|default("User") }}
+                                    {% endif %}
+                                </h2>
+                                <p class="text-muted mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope me-1" viewBox="0 0 16 16">
+                                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                                    </svg>
+                                    {{ email|default("No email available") }}
+                                </p>
+                                {% if preferred_username %}
+                                <p class="text-muted mb-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-badge me-1" viewBox="0 0 16 16">
+                                        <path d="M6.5 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1h-3zM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                        <path d="M4.5 0A2.5 2.5 0 0 0 2 2.5V14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2.5A2.5 2.5 0 0 0 11.5 0h-7zM3 2.5A1.5 1.5 0 0 1 4.5 1h7A1.5 1.5 0 0 1 13 2.5v10.795a4.2 4.2 0 0 0-.776-.492C11.392 12.387 10.063 12 8 12s-3.392.387-4.224.803a4.2 4.2 0 0 0-.776.492V2.5z"/>
+                                    </svg>
+                                    @{{ preferred_username }}
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="col-auto">
+                                <span class="badge bg-success px-3 py-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle me-1" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                        <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
+                                    </svg>
+                                    Authenticated
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <!-- User Details Card -->
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person-lines-fill me-2" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/>
+                            </svg>
+                            Profile Details
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row mb-0">
+                            {% if given_name %}
+                            <dt class="col-sm-4">Given Name</dt>
+                            <dd class="col-sm-8">{{ given_name }}</dd>
+                            {% endif %}
+
+                            {% if family_name %}
+                            <dt class="col-sm-4">Family Name</dt>
+                            <dd class="col-sm-8">{{ family_name }}</dd>
+                            {% endif %}
+
+                            {% if name and (not given_name or not family_name) %}
+                            <dt class="col-sm-4">Full Name</dt>
+                            <dd class="col-sm-8">{{ name }}</dd>
+                            {% endif %}
+
+                            <dt class="col-sm-4">Email Address</dt>
+                            <dd class="col-sm-8">{{ email|default("N/A") }}</dd>
+
+                            {% if preferred_username %}
+                            <dt class="col-sm-4">Username</dt>
+                            <dd class="col-sm-8">@{{ preferred_username }}</dd>
+                            {% endif %}
+
+                            <dt class="col-sm-4">User ID (Subject)</dt>
+                            <dd class="col-sm-8"><code class="text-muted">{{ subject|default("N/A") }}</code></dd>
+                        </dl>
+                    </div>
+                </div>
+
+                {% if roles or permissions %}
+                <div class="card mt-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-shield-check me-2" viewBox="0 0 16 16">
+                                <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/>
+                                <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                            </svg>
+                            Roles & Permissions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if roles %}
+                        <div class="mb-3">
+                            <h6 class="text-muted mb-2">Roles</h6>
+                            <div>
+                                {% for role in roles %}
+                                <span class="badge bg-secondary me-1 mb-1 px-3 py-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-person-badge me-1" viewBox="0 0 16 16">
+                                        <path d="M6.5 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1h-3zM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                        <path d="M4.5 0A2.5 2.5 0 0 0 2 2.5V14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2.5A2.5 2.5 0 0 0 11.5 0h-7zM3 2.5A1.5 1.5 0 0 1 4.5 1h7A1.5 1.5 0 0 1 13 2.5v10.795a4.2 4.2 0 0 0-.776-.492C11.392 12.387 10.063 12 8 12s-3.392.387-4.224.803a4.2 4.2 0 0 0-.776.492V2.5z"/>
+                                    </svg>
+                                    {{ role }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if permissions %}
+                        <div>
+                            <h6 class="text-muted mb-2">Permissions</h6>
+                            <div>
+                                {% for permission in permissions %}
+                                <span class="badge bg-info me-1 mb-1 px-3 py-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-key me-1" viewBox="0 0 16 16">
+                                        <path d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8zm4-3a3 3 0 1 0 2.712 4.285A.5.5 0 0 1 7.163 9h.63l.853-.854a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.793-.793-1-1h-6.63a.5.5 0 0 1-.451-.285A3 3 0 0 0 4 5z"/>
+                                        <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                                    </svg>
+                                    {{ permission }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-secondary" onclick="window.print()">Print Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Session Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-success me-2">Active</span>
+                            <small class="text-muted">Authenticated via Scalekit OIDC</small>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            Session established: <span id="session-time"></span>
+                        </small>
+                        {% if token_expires_at %}
+                        <small class="text-muted d-block mt-1">
+                            Token expires: {{ token_expires_at.strftime('%Y-%m-%d %H:%M:%S') if token_expires_at.strftime else token_expires_at }}
+                        </small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Management</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('auth.sessions') }}" class="btn btn-outline-info btn-sm">Session Management</a>
+                            <a href="{{ url_for('auth.organization_settings') }}" class="btn btn-outline-primary btn-sm">Organization Settings</a>
+                            <small class="text-muted mt-2">Requires: organization:settings permission</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">Token Values</h6>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-sm btn-outline-secondary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#tokenValues" aria-expanded="false" aria-controls="tokenValues">
+                            <span id="tokenToggleText">Show</span> Tokens
+                        </button>
+                        <div class="collapse mt-2" id="tokenValues">
+                            {% if access_token %}
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <small><strong>Access Token:</strong></small>
+                                    <button class="btn btn-xs btn-outline-primary btn-sm" onclick="copyToClipboard('accessToken')">Copy</button>
+                                </div>
+                                <div class="p-2 bg-light border rounded" style="word-break: break-all; font-family: monospace; font-size: 0.75em;" id="accessToken">{{ access_token }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if id_token %}
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <small><strong>ID Token:</strong></small>
+                                    <button class="btn btn-xs btn-outline-primary btn-sm" onclick="copyToClipboard('idToken')">Copy</button>
+                                </div>
+                                <div class="p-2 bg-light border rounded" style="word-break: break-all; font-family: monospace; font-size: 0.75em;" id="idToken">{{ id_token }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if refresh_token %}
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <small><strong>Refresh Token:</strong></small>
+                                    <button class="btn btn-xs btn-outline-primary btn-sm" onclick="copyToClipboard('refreshToken')">Copy</button>
+                                </div>
+                                <div class="p-2 bg-light border rounded" style="word-break: break-all; font-family: monospace; font-size: 0.75em;" id="refreshToken">{{ refresh_token }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">OIDC Claims (Top 10)</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if claims %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Claim</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for key, value in claims.items() %}
+                                    {% if loop.index <= 10 %}
+                                    <tr>
+                                        <td><code>{{ key }}</code></td>
+                                        <td>
+                                            {% set value_str = value|string %}
+                                            {% if value_str|length > 100 %}
+                                            {{ value_str[:100] }}...
+                                            {% else %}
+                                            {{ value }}
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <small class="text-muted">
+                            Showing first 10 claims.
+                        </small>
+                        {% else %}
+                        <em class="text-muted">No claims available</em>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('session-time').textContent = new Date().toLocaleString();
+
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+
+            navigator.clipboard.writeText(text).then(function() {
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-success');
+
+                setTimeout(function() {
+                    button.textContent = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-outline-primary');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy to clipboard');
+            });
+        }
+
+        // Update toggle button text
+        const tokenCollapse = document.getElementById('tokenValues');
+        if (tokenCollapse) {
+            tokenCollapse.addEventListener('show.bs.collapse', function() {
+                document.getElementById('tokenToggleText').textContent = 'Hide';
+            });
+            tokenCollapse.addEventListener('hide.bs.collapse', function() {
+                document.getElementById('tokenToggleText').textContent = 'Show';
+            });
+        }
+    </script>
+</body>
+</html>
