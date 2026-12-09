@@ -31,7 +31,7 @@ class ScalekitClient:
         """
         Initialize Scalekit client using official SDK.
         """
-        self.domain = current_app.config['SCALEKIT_ENV_URL']
+        self.domain = current_app.config['SCALEKIT_ENVIRONMENT_URL']
         self.client_id = current_app.config['SCALEKIT_CLIENT_ID']
         self.client_secret = current_app.config['SCALEKIT_CLIENT_SECRET']
         self.redirect_uri = current_app.config['SCALEKIT_REDIRECT_URI']

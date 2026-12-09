@@ -21,8 +21,8 @@ What this example includes:
 ### Step 1: Clone the repository
 
 ```bash
-git clone <repository-url>
-cd flask-example
+git clone https://github.com/scalekit-inc/scalekit-flask-auth-example.git
+cd scalekit-flask-auth-example
 ```
 
 ### Step 2: Set up Python virtual environment
@@ -82,7 +82,7 @@ Create a `.env` file in the project root (copy from `.env.example` if available)
 
 ```env
 # Replace with your actual Scalekit credentials
-SCALEKIT_ENV_URL=https://your-env.scalekit.dev
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.dev
 SCALEKIT_CLIENT_ID=skc_YOUR_CLIENT_ID
 SCALEKIT_CLIENT_SECRET=YOUR_CLIENT_SECRET
 SCALEKIT_REDIRECT_URI=http://localhost:5000/auth/callback
